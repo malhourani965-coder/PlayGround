@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#102922" />
+  <title>Seven Hills — Last Light Run</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Seven Hills home"><span class="brand-mark">✳</span><span>SEVEN HILLS <small>DELIVERY CLUB</small></span></a>
+      <div class="chapter">LISBOA · BAIXA TO ALFAMA <span>／</span> 01</div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Sound effects">♫ <span>SOUND</span></button>
+    </header>
+    <section class="game-stage" aria-label="Game area">
+      <canvas id="game" aria-label="Drive through Lisbon and deliver pastries"></canvas>
+      <div class="hud">
+        <div class="hud-left">
+          <div class="mission-card"><div class="eyebrow"><span class="live-dot"></span> LAST LIGHT RUN</div><div class="mission-main"><span class="parcel-icon">▣</span><span><b id="deliveries">0</b><small> / 5 DELIVERIES</small></span></div><div class="progress-track"><i id="progress"></i></div></div>
+          <div class="time-card"><span class="time-icon">◷</span><span id="timer">01:30</span><small>UNTIL SUNSET</small></div>
+        </div>
+        <div class="hud-right">
+          <div class="score-card"><span>RUN SCORE</span><b id="score">00000</b><small id="combo">CLEAN RUN</small></div>
+          <div class="hill-card"><span class="hill-icon">⌁</span><span><small>HILL</small><b id="hillName">GRAÇA</b></span></div>
+        </div>
+        <div class="bell-widget"><div class="bell-ring" id="bellRing"><span>♫</span></div><div><b>TRAM BELL</b><small id="bellStatus">E · READY</small></div><div class="charge"><i id="bellCharge"></i></div></div>
+        <div class="speed-widget"><div class="speed-number"><b id="speed">0</b><small>KM/H</small></div><div class="speed-gauge"><i id="speedGauge"></i></div></div>
+        <button id="touchBell" class="touch-bell" aria-label="Ring tram bell">♫ <span>BELL</span></button>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="overlay" class="overlay">
+        <div class="intro-card">
+          <div class="sun-stamp">✳ <small>EST. LISBOA</small></div>
+          <p class="eyebrow">A LITTLE CITY. A BIG LAST-MINUTE RUN.</p>
+          <h1>LAST LIGHT<br><em>RUN</em></h1>
+          <p class="intro-copy">The pastelaria closes when the sun slips behind the hills. Get five warm boxes across town before the golden hour runs out.</p>
+          <div class="intro-details"><span><b>01</b> NEW ROUTE<br><small>GRAÇA → ALFAMA</small></span><span><b>02</b> NEW TRICK<br><small>RING THE TRAM BELL</small></span></div>
+          <button id="startButton" class="start-button">START THE RUN <span>↗</span></button>
+          <p class="controls-note"><kbd>WASD</kbd> DRIVE <kbd>SPACE</kbd> DRIFT <kbd>E</kbd> BELL <kbd>ESC</kbd> PAUSE<br><span class="touch-note">TOUCH: HOLD LEFT / RIGHT SIDE TO STEER</span></p>
+        </div>
+        <div class="overlay-decoration">38°43' N<br>9°08' W</div>
+      </div>
+      <div id="endOverlay" class="overlay hidden"><div class="intro-card end-card"><div class="sun-stamp">✳ <small>RUN COMPLETE</small></div><p class="eyebrow" id="endEyebrow">THE CITY'S STILL BUZZING</p><h2 id="endTitle">NICE RUN.</h2><p class="intro-copy" id="endCopy">Five warm boxes, one happy pastelaria.</p><div class="final-score"><span>FINAL SCORE</span><b id="finalScore">00000</b></div><button id="restartButton" class="start-button">RUN IT BACK <span>↻</span></button></div></div>
+      <div class="pause-badge" id="pauseBadge">PAUSED <button id="resumeButton">RESUME ↗</button></div>
+    </section>
+    <footer class="bottom-bar"><div class="route-label"><span class="route-pin">●</span><span><b>THE SEVEN HILLS</b><small>ONE LAST DELIVERY BEFORE DUSK</small></span></div><div class="tip"><span>✦</span> Ring the bell near a tram for a <b>draft boost</b> — no one likes a late pastel.</div><div class="weather"><span class="sun-small">☀</span> 18° <i></i> GOLDEN HOUR</div></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
